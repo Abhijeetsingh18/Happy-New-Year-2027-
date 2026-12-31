@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-midnight: #050514;
+  --bg-indigo: #0b0b24;
+  --neon-purple: #a855f7;
+  --neon-pink: #ec4899;
+  --neon-cyan: #22d3ee;
+  --neon-blue: #3b82f6;
+  --neon-gold: #facc15;
+  --glass-bg: rgba(13, 14, 38, 0.62);
+  --glass-border: rgba(168, 85, 247, 0.28);
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-midnight);
+  color: #f1f5f9;
+  scrollbar-color: rgba(168, 85, 247, 0.55) #09091f;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(168, 85, 247, 0.16), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 85% 15%, rgba(236, 72, 153, 0.14), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 50% 85%, rgba(34, 211, 238, 0.1), transparent 60%),
+    linear-gradient(180deg, #050514 0%, #090922 45%, #07061b 100%);
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+
+/* Fonts */
+.font-display {
+  font-family: "Space Grotesk", "Outfit", system-ui, sans-serif;
+}
+
+.font-fun {
+  font-family: "Fredoka", "Outfit", system-ui, sans-serif;
+}
+
+/* Skip link */
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.75rem;
+  background: #a855f7;
+  color: #fff;
+  font-weight: 700;
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(20, 18, 52, 0.72), rgba(9, 10, 29, 0.78));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: linear-gradient(155deg, rgba(22, 20, 56, 0.7), rgba(10, 11, 30, 0.84));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 16px 40px -18px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* Neon gradient text */
+.neon-text-2027 {
+  background: linear-gradient(95deg, #facc15 0%, #fb7185 28%, #e879f9 55%, #38bdf8 82%, #facc15 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 6s linear infinite;
+  filter: drop-shadow(0 0 26px rgba(236, 72, 153, 0.35));
+}
+
+.neon-heading {
+  background: linear-gradient(90deg, #ffffff 0%, #f0abfc 35%, #67e8f9 75%, #fde047 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmerFlow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Glowing button sweep */
+.btn-neon-primary {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(110deg, #9333ea 0%, #db2777 50%, #f59e0b 100%);
+  background-size: 180% auto;
+  box-shadow:
+    0 0 28px rgba(219, 39, 119, 0.45),
+    0 10px 30px -10px rgba(147, 51, 234, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, background-position 0.35s ease, box-shadow 0.25s ease;
+}
+
+.btn-neon-primary:hover {
+  background-position: right center;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 38px rgba(250, 204, 21, 0.5),
+    0 16px 36px -12px rgba(219, 39, 119, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-neon-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Floating ambient animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(2deg);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-24px) rotate(-2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 9s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 0.85s ease-in-out infinite;
+}
+
+/* Subtle perspective cyber grid */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 45%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+
+/* Native accessible modal dialog styling */
+dialog.app-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-inline-size: min(92dvw, 44rem);
+  inline-size: 100%;
+  max-block-size: 90dvh;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.app-dialog[open] {
+  display: block;
+  animation: dialogPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.app-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.app-dialog::backdrop {
+  background: rgba(3, 3, 14, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Range sliders (music volume & seek) */
+input[type="range"].neon-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].neon-range::-webkit-slider-runnable-track {
+  block-size: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].neon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-block-start: -4px;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #facc15, #ec4899);
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.8);
+}
+
+input[type="range"].neon-range::-moz-range-track {
+  block-size: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].neon-range::-moz-range-thumb {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #facc15, #ec4899);
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.8);
+}
+
+/* 3D card tilt helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  inline-size: 9px;
+  block-size: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #06061a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9333ea, #ec4899);
+  border-radius: 9999px;
+  border: 2px solid #06061a;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .neon-text-2027,
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-pulse-glow,
+  .eq-bar {
+    animation: none !important;
+  }
+}
